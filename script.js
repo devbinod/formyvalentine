@@ -61,6 +61,30 @@ const promiseMessages = [
   "I promise to make memories together ✨",
 ];
 
+// Love and Romance Messages
+const loveAndRomanceMessages = [
+  "I love you with all my heart 💕",
+  "You are my greatest love 💑",
+  "Forever with you is my dream ✨",
+  "My heart belongs to you 💖",
+  "You are my soulmate 👫",
+  "I cherish every moment with you 💕",
+  "Your love makes me complete 💚",
+  "I adore you deeply 😍",
+  "You are my everything 🌟",
+  "My love for you is endless 💕",
+  "You're the love of my life 💑",
+  "Together we are unstoppable 💪💕",
+  "I fall in love with you every day 😊",
+  "You make my heart skip a beat 💓",
+  "I'm so lucky to have you 🍀💕",
+  "Forever starts with you today 💍",
+  "You are my greatest adventure 🗻💕",
+  "In your eyes I found my home 👀💕",
+  "You're my reason to smile 😊",
+  "I love every piece of you 💕",
+];
+
 let noClickCount = 0;
 let thinkClickCount = 0;
 
@@ -96,9 +120,14 @@ function closeModal(modalId) {
 
   if (modalId === "yesModal") {
     document.getElementById("celebrationScreen").style.display = "flex";
-    setTimeout(() => {
-      location.reload();
-    }, 3000);
+    displayLoveMessages();
+    // 30 minutes = 30 * 60 * 1000 milliseconds
+    setTimeout(
+      () => {
+        location.reload();
+      },
+      30 * 60 * 1000,
+    );
   }
 }
 
@@ -106,6 +135,38 @@ function handleYesFromModal() {
   document.getElementById("noModal").style.display = "none";
   document.getElementById("yesModal").style.display = "flex";
   setTimeout(() => closeModal("yesModal"), 1000);
+}
+
+function displayLoveMessages() {
+  const container = document.getElementById("loveMessages");
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  // Display rotating love messages
+  let messageIndex = 0;
+
+  function showNextMessage() {
+    const message =
+      loveAndRomanceMessages[messageIndex % loveAndRomanceMessages.length];
+
+    const msgDiv = document.createElement("div");
+    msgDiv.className = "love-message-item";
+    msgDiv.textContent = message;
+    msgDiv.style.animation = "fadeInOut 5s ease-in-out forwards";
+
+    container.innerHTML = "";
+    container.appendChild(msgDiv);
+
+    messageIndex++;
+  }
+
+  showNextMessage();
+  // Change message every 5 seconds
+  const messageInterval = setInterval(showNextMessage, 5000);
+
+  // Clear interval after 30 minutes
+  setTimeout(() => clearInterval(messageInterval), 30 * 60 * 1000);
 }
 
 function handleLetMeThink() {
