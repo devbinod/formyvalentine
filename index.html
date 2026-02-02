@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shree, Will You Be My Valentine? 💕</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="heart-decoration">❤️</div>
+      <div class="heart-decoration">💕</div>
+
+      <h1>Shree, Will You Be My Valentine? 💕</h1>
+
+      <div class="emoji-display">💑</div>
+
+      <div class="button-container">
+        <button class="btn yes-btn" onclick="handleYes()">Yes 💚</button>
+        <button class="btn no-btn" onclick="handleNo()">No 😢</button>
+      </div>
+
+      <div id="noModal" class="modal">
+        <div class="modal-content">
+          <span class="close" onclick="closeModal('noModal')">&times;</span>
+          <p id="noMessage">Message</p>
+          <div class="button-group">
+            <button class="btn no-btn" onclick="handleNo()">No 😢</button>
+            <button class="btn yes-btn" onclick="handleYesFromModal()">
+              Yes 💚
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="yesModal" class="modal">
+        <div class="modal-content">
+          <span class="close" onclick="closeModal('yesModal')">&times;</span>
+          <p>YES! 🎉 I'm so happy!</p>
+          <div class="button-group">
+            <button class="btn yes-btn" onclick="closeModal('yesModal')">
+              Celebrate! 💕
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="celebrationScreen" class="celebration-screen">
+      <div class="valentine-animation-container">
+        <div class="celebration-title">Yes! 🎉</div>
+        <div class="celebration-subtitle">You make me the happiest! 💕</div>
+        <div class="valentine-item">💕</div>
+        <div class="valentine-item">💑</div>
+        <div class="valentine-item">❤️</div>
+        <div class="valentine-item">💚</div>
+        <div class="valentine-item">✨</div>
+        <div class="valentine-item">🌟</div>
+        <div class="valentine-item">💕</div>
+        <div class="valentine-item">💑</div>
+        <div class="valentine-item">❤️</div>
+        <div class="valentine-item">💚</div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
